@@ -15,14 +15,15 @@ class PaymentLinkResult:
 
 
 class RazorpayAdapter(Protocol):
-    def create_payment_link(self, reference_id: str, amount_paise: int) -> PaymentLinkResult:
-        ...
+    def create_payment_link(self, reference_id: str, amount_paise: int) -> PaymentLinkResult: ...
 
 
 class OfflineRazorpay:
     def create_payment_link(self, reference_id: str, amount_paise: int) -> PaymentLinkResult:
         _ = amount_paise
-        return PaymentLinkResult(id=f"plink_{reference_id}", short_url=f"https://rzp.io/i/{reference_id}")
+        return PaymentLinkResult(
+            id=f"plink_{reference_id}", short_url=f"https://rzp.io/i/{reference_id}"
+        )
 
 
 class RealRazorpay:

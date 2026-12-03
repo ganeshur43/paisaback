@@ -15,10 +15,12 @@ classes:
     ladder: ["RETRY_AT_PAYDAY", "SEND_PAYMENT_LINK", "SEND_REMINDER", "ABANDON"]
   hard_decline:
     ladder: ["SWITCH_METHOD_LINK", "ESCALATE_HUMAN", "ABANDON"]
-  checkout_abandoned:
-    ladder: ["SEND_PAYMENT_LINK", "SEND_REMINDER", "ABANDON"]
   disputed:
     ladder: ["ABANDON"]
+  customer_cancelled_intent_to_pay:
+    ladder: ["SEND_PAYMENT_LINK", "SEND_REMINDER", "ABANDON"]
+  checkout_abandoned:
+    ladder: ["SEND_PAYMENT_LINK", "SEND_REMINDER", "ABANDON"]
 economic:
   contact_cost_paise: 150
   minimum_expected_value_multiplier: 1.0

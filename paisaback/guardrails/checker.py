@@ -64,7 +64,9 @@ class GuardrailChecker:
             FailureClass.CUSTOMER_CANCELLED,
         }
         if proposal.failure_class in hard_classes and proposal.action_type == ActionType.RETRY_SAME:
-            return Block(reason="Hard decline cannot retry same instrument", rule_id="stop.hard_decline")
+            return Block(
+                reason="Hard decline cannot retry same instrument", rule_id="stop.hard_decline"
+            )
 
         if customer.opted_out or customer.dnd:
             return Block(reason="Opt-out or DND", rule_id="stop.opt_out_or_dnd")

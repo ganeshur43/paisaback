@@ -52,14 +52,23 @@ async def ingest_razorpay_webhook(
         merchant_id="m_webhook",
         customer_id="c_webhook",
         source=FailureSource.PAYMENT,
-        amount_paise=int(payload.get("payload", {}).get("payment", {}).get("entity", {}).get("amount", 10000)),
+        amount_paise=int(
+            payload.get("payload", {}).get("payment", {}).get("entity", {}).get("amount", 10000)
+        ),
         method=FailureMethod.UPI,
         razorpay_error_code=event,
         error_reason=event,
         first_failed_at=datetime.now(UTC),
     )
     customer = Customer(id="c_webhook", language_pref="en")
-    result = run_pipeline(failure, customer, store=store, adapter=adapter, policy_cfg=policy_cfg, compliance_cfg=compliance_cfg)
+    result = run_pipeline(
+        failure,
+        customer,
+        store=store,
+        adapter=adapter,
+        policy_cfg=policy_cfg,
+        compliance_cfg=compliance_cfg,
+    )
     return {"status": "accepted", "event": event, "result": result}
 
 
@@ -89,7 +98,14 @@ def run_batch(limit: int = 20) -> dict:
             first_failed_at=datetime.now(UTC),
         )
         customer = Customer(id=f"c_batch_{i}", language_pref="en", payday_day=7)
-        run_pipeline(failure, customer, store=store, adapter=adapter, policy_cfg=policy_cfg, compliance_cfg=compliance_cfg)
+        run_pipeline(
+            failure,
+            customer,
+            store=store,
+            adapter=adapter,
+            policy_cfg=policy_cfg,
+            compliance_cfg=compliance_cfg,
+        )
         processed += 1
     return {"status": "done", "processed": processed}
 

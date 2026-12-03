@@ -135,7 +135,7 @@ def test_hard_decline_blocks_retry_same() -> None:
             action_type=ActionType.RETRY_SAME,
             failure_class=FailureClass.CARD_EXPIRED,
             attempt_no=1,
-            schedule_at=datetime(2026, 1, 5, 10, tzinfo=timezone.utc),
+            schedule_at=datetime(2026, 1, 5, 10, tzinfo=UTC),
             idempotency_key="k-hard",
             message_text="Hi from merchant paisaback. Reply STOP to opt out.",
         ),

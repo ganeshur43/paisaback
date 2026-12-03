@@ -29,4 +29,3 @@ class AuditLog:
             {"stage": e.stage, "actor": e.actor, "detail": str(e.detail), "at": e.at.isoformat()}
             for e in self.by_failure(failure_id)
         ]
-

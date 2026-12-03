@@ -11,4 +11,3 @@ def map_error_to_class(error_code: str | None) -> FailureClass:
     if error_code == "BAD_REQUEST_ERROR":
         return FailureClass.NETWORK_ERROR
     return FailureClass.UPI_TIMEOUT_PENDING
-

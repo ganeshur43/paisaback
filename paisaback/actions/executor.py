@@ -28,7 +28,11 @@ def execute_action(
     if not inserted:
         return ActionResult(status="NOOP_DUPLICATE", detail={"idempotency_key": idempotency_key})
 
-    if action in {ActionType.SEND_REMINDER, ActionType.SEND_PAYMENT_LINK, ActionType.SWITCH_METHOD_LINK}:
+    if action in {
+        ActionType.SEND_REMINDER,
+        ActionType.SEND_PAYMENT_LINK,
+        ActionType.SWITCH_METHOD_LINK,
+    }:
         tone_idx = min(attempt_no, len(compliance_cfg.get("tone_ladder", ["polite"])) - 1)
         tone = compliance_cfg.get("tone_ladder", ["polite"])[tone_idx]
         drafted = draft_message(
@@ -40,7 +44,9 @@ def execute_action(
         )
         outbox_id = f"out_{failure.id}_{action.value}_{attempt_no}"
         store.add_outbox(outbox_id, failure.id, "sms", drafted.text, status="DELIVERED")
-        return ActionResult(status="EXECUTED", detail={"outbox_id": outbox_id, "message": drafted.text})
+        return ActionResult(
+            status="EXECUTED", detail={"outbox_id": outbox_id, "message": drafted.text}
+        )
 
     if action in {ActionType.RETRY_SAME, ActionType.RETRY_AT_PAYDAY}:
         return ActionResult(status="EXECUTED", detail={"retry_attempt": attempt_no})
@@ -51,6 +57,8 @@ def execute_action(
         return ActionResult(status="EXECUTED", detail={"approval_id": approval_id})
 
     if action == ActionType.ABANDON:
-        return ActionResult(status="EXECUTED", detail={"abandoned_at": datetime.now(UTC).isoformat()})
+        return ActionResult(
+            status="EXECUTED", detail={"abandoned_at": datetime.now(UTC).isoformat()}
+        )
 
     return ActionResult(status="EXECUTED", detail={"action": action.value})

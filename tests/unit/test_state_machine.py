@@ -16,4 +16,3 @@ def test_valid_transition_path() -> None:
 def test_invalid_transition_raises() -> None:
     with pytest.raises(InvalidTransitionError):
         StateMachine.transition(FailureState.DETECTED, FailureState.RECOVERED)
-

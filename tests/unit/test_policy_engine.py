@@ -85,6 +85,50 @@ def test_retry_cap_abandons() -> None:
     assert decision.intervention.value == "ABANDON"
 
 
+def test_policy_link_reminder_and_abandon_ladder() -> None:
+    now = datetime.now(UTC)
+    ctx = DecisionContext(
+        failure_class=FailureClass.BANK_DOWNTIME,
+        recovery_probability=0.8,
+        contact_cost_paise=100,
+        expected_recovery_multiplier=1.0,
+        now=now,
+        max_attempts=3,
+    )
+    cfg = {"classes": {"bank_downtime": {"ladder": ["SEND_PAYMENT_LINK", "SEND_REMINDER", "ABANDON"]}}}
+    link = decide(_failure(), Customer(id="c1"), 0, ctx, cfg)
+    reminder = decide(_failure(), Customer(id="c1"), 1, ctx, cfg)
+    abandon = decide(_failure(), Customer(id="c1"), 2, ctx, cfg)
+    assert link.intervention.value == "SEND_PAYMENT_LINK"
+    assert reminder.intervention.value == "SEND_REMINDER"
+    assert abandon.intervention.value == "ABANDON"
+
+
+def test_hard_decline_escalates_after_switch() -> None:
+    first = decide(
+        _failure(),
+        Customer(id="c1"),
+        0,
+        DecisionContext(FailureClass.CARD_EXPIRED, 0.5, 100, 1.0, datetime.now(UTC), 3),
+    )
+    later = decide(
+        _failure(),
+        Customer(id="c1"),
+        1,
+        DecisionContext(FailureClass.CARD_EXPIRED, 0.5, 100, 1.0, datetime.now(UTC), 3),
+    )
+    assert first.intervention.value == "SWITCH_METHOD_LINK"
+    assert later.intervention.value == "ESCALATE_HUMAN"
+
+
+def test_intent_loss_stays_on_link_or_reminder() -> None:
+    ctx = DecisionContext(FailureClass.CHECKOUT_ABANDONED, 0.5, 100, 1.0, datetime.now(UTC), 3)
+    link = decide(_failure(), Customer(id="c1"), 0, ctx)
+    reminder = decide(_failure(), Customer(id="c1"), 1, ctx)
+    assert link.intervention.value == "SEND_PAYMENT_LINK"
+    assert reminder.intervention.value == "SEND_REMINDER"
+
+
 def test_low_expected_value_abandons() -> None:
     decision = decide(
         failure=_failure(amount_paise=100),

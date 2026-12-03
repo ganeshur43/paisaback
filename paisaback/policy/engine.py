@@ -19,7 +19,6 @@ HARD_DECLINES = {
     FailureClass.MANDATE_REVOKED,
     FailureClass.ACCOUNT_CLOSED,
     FailureClass.DO_NOT_HONOR_REPEATED,
-    FailureClass.CUSTOMER_CANCELLED,
 }
 
 
@@ -62,6 +61,19 @@ def decide(
             reason_code=DecisionReason.STOP_OPTOUT,
             rule_ids=["stop.opt_out_or_dnd"],
         )
+    if context.failure_class in {
+        FailureClass.CUSTOMER_CANCELLED,
+        FailureClass.CHECKOUT_ABANDONED,
+    }:
+        chosen = "SEND_PAYMENT_LINK" if history_attempts == 0 else "SEND_REMINDER"
+        if history_attempts >= 2:
+            chosen = "ABANDON"
+        intervention = ActionType(chosen)
+        return Decision(
+            intervention=intervention,
+            reason_code=DecisionReason.POLICY_LADDER,
+            rule_ids=[f"ladder.intent_loss.{chosen.lower()}"],
+        )
     if context.failure_class in HARD_DECLINES:
         step = "SWITCH_METHOD_LINK" if history_attempts == 0 else "ESCALATE_HUMAN"
         return Decision(
@@ -87,7 +99,11 @@ def decide(
     klass = context.failure_class.value
     ladder = (policy_cfg or {}).get("classes", {}).get(klass, {}).get("ladder")
     if not ladder:
-        ladder = ["RETRY_SAME", "SEND_PAYMENT_LINK", "SEND_REMINDER", "ABANDON"]
+        ladder = (
+            ["RETRY_AT_PAYDAY", "RETRY_SAME", "SEND_PAYMENT_LINK", "SEND_REMINDER", "ABANDON"]
+            if klass == "insufficient_funds"
+            else ["RETRY_SAME", "SEND_PAYMENT_LINK", "SEND_REMINDER", "ABANDON"]
+        )
 
     idx = min(history_attempts, len(ladder) - 1)
     chosen = ladder[idx]

@@ -73,7 +73,9 @@ class Store:
                 """
             )
 
-    def add_audit(self, event_id: str, failure_id: str, stage: str, actor: str, detail: dict, at: str) -> None:
+    def add_audit(
+        self, event_id: str, failure_id: str, stage: str, actor: str, detail: dict, at: str
+    ) -> None:
         with self._conn() as conn:
             conn.execute(
                 "INSERT INTO audit_events (id,failure_id,stage,actor,detail,at) VALUES (?,?,?,?,?,?)",
@@ -91,7 +93,9 @@ class Store:
             for row in rows
         ]
 
-    def mark_action(self, idempotency_key: str, failure_id: str, action_type: str, attempt_no: int, status: str) -> bool:
+    def mark_action(
+        self, idempotency_key: str, failure_id: str, action_type: str, attempt_no: int, status: str
+    ) -> bool:
         try:
             with self._conn() as conn:
                 conn.execute(
@@ -102,7 +106,9 @@ class Store:
         except sqlite3.IntegrityError:
             return False
 
-    def add_outbox(self, outbox_id: str, failure_id: str, channel: str, message: str, status: str = "DELIVERED") -> None:
+    def add_outbox(
+        self, outbox_id: str, failure_id: str, channel: str, message: str, status: str = "DELIVERED"
+    ) -> None:
         with self._conn() as conn:
             conn.execute(
                 "INSERT INTO outbox (id,failure_id,channel,message,status,provider) VALUES (?,?,?,?,?,?)",
@@ -126,7 +132,9 @@ class Store:
             for row in rows
         ]
 
-    def add_approval(self, approval_id: str, failure_id: str, action_type: str, reason: str) -> None:
+    def add_approval(
+        self, approval_id: str, failure_id: str, action_type: str, reason: str
+    ) -> None:
         with self._conn() as conn:
             conn.execute(
                 "INSERT INTO approvals (id,failure_id,action_type,status,reason) VALUES (?,?,?,?,?)",
@@ -137,12 +145,21 @@ class Store:
         with self._conn() as conn:
             conn.execute("UPDATE approvals SET status=? WHERE id=?", (status, approval_id))
 
+    def explain(self, failure_id: str) -> list[dict]:
+        return self.get_audit(failure_id)
+
     def list_approvals(self) -> list[dict]:
         with self._conn() as conn:
             rows = conn.execute(
                 "SELECT id,failure_id,action_type,status,reason FROM approvals ORDER BY id"
             ).fetchall()
         return [
-            {"id": row[0], "failure_id": row[1], "action_type": row[2], "status": row[3], "reason": row[4]}
+            {
+                "id": row[0],
+                "failure_id": row[1],
+                "action_type": row[2],
+                "status": row[3],
+                "reason": row[4],
+            }
             for row in rows
         ]

@@ -7,4 +7,3 @@ RULE_MAP: dict[str, FailureClass] = {
     "bank_down": FailureClass.BANK_DOWNTIME,
     "upi_timeout": FailureClass.UPI_TIMEOUT_PENDING,
 }
-

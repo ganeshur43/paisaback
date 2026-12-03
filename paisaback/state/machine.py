@@ -35,4 +35,3 @@ class StateMachine:
         if nxt not in cls.allowed[current]:
             raise InvalidTransitionError(f"Illegal transition {current} -> {nxt}")
         return nxt
-
