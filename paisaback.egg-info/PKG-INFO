@@ -1,0 +1,44 @@
+Metadata-Version: 2.4
+Name: paisaback
+Version: 0.1.0
+Summary: Razorpay-native AI Revenue Recovery Agent
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.110.0
+Requires-Dist: uvicorn>=0.30.0
+Requires-Dist: pydantic>=2.7.0
+Requires-Dist: sqlmodel>=0.0.22
+Requires-Dist: PyYAML>=6.0.1
+Requires-Dist: razorpay>=1.4.2
+Requires-Dist: streamlit>=1.35.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.2.0; extra == "dev"
+Requires-Dist: pytest-cov>=5.0.0; extra == "dev"
+Requires-Dist: pytest-timeout>=2.3.1; extra == "dev"
+Requires-Dist: hypothesis>=6.112.0; extra == "dev"
+Requires-Dist: ruff>=0.5.0; extra == "dev"
+Requires-Dist: mypy>=1.10.0; extra == "dev"
+Requires-Dist: httpx>=0.27.0; extra == "dev"
+
+# PaisaBack
+
+PaisaBack is a Razorpay-native AI revenue recovery agent for failed payments, failed subscription debits, abandoned checkouts, and overdue invoices.
+
+## Status
+This repository currently contains **Phase 0 scaffold** with:
+- project structure
+- core domain/state/policy/guardrails building blocks
+- initial API app wiring
+- baseline unit/property tests
+
+## Quickstart
+1. `python -m venv .venv`
+2. `.venv\Scripts\activate`
+3. `pip install -e .[dev]`
+4. `make test`
+5. `make demo`
+
+## Notes
+- Test-mode/offline setup only.
+- Compliance settings are assumptions and must be verified against current regulations.
+

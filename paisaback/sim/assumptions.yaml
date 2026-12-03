@@ -1,0 +1,11 @@
+# Probability assumptions for simulator; independent from policy logic.
+recovery_probability:
+  insufficient_funds: 0.62   # customer likely to pay after payday
+  bank_downtime: 0.71        # transient failures recover often
+  upi_timeout_pending: 0.64  # often recover with retry
+  hard_decline: 0.12         # limited recovery through method switching
+fatigue:
+  first_contact_multiplier: 1.00
+  second_contact_multiplier: 0.92
+  third_contact_multiplier: 0.80
+

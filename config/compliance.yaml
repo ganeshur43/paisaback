@@ -1,0 +1,22 @@
+# Compliance assumptions only. Verify against current RBI/TRAI/DLT rules before production use.
+retry:
+  max_attempts_per_failure: 4
+  max_attempts_per_mandate: 3
+pre_debit:
+  required: true
+  min_lead_hours: 24
+  afa_amount_threshold_paise: 1500000
+contact:
+  quiet_hours_start: "21:00"
+  quiet_hours_end: "09:00"
+  timezone: "Asia/Kolkata"
+  max_contacts_per_customer_7d: 4
+approval:
+  high_amount_threshold_paise: 2000000
+messaging:
+  require_opt_out_line: true
+  forbidden_phrases:
+    - "legal action"
+    - "final warning"
+    - "immediate penalty"
+
