@@ -46,7 +46,27 @@ async def ingest_razorpay_webhook(
 
     payload = await request.json()
     event = payload.get("event", "unknown")
-    # TODO(verify): payment.failed, payment.captured, payment_link.paid, payment_link.expired, subscription.halted exact event names.
+    # TODO(verify): exact Razorpay event names and entity shapes.
+    handled = {
+        "payment.failed",
+        "payment.captured",
+        "payment_link.paid",
+        "payment_link.expired",
+        "subscription.halted",
+    }
+    if event not in handled:
+        return {"status": "ignored", "event": event}
+    if event != "payment.failed":
+        failure_id = f"wh_{int(datetime.now(UTC).timestamp())}"
+        store.add_audit(
+            event_id=f"evt_{failure_id}",
+            failure_id=failure_id,
+            stage="WEBHOOK",
+            actor="razorpay",
+            detail={"event": event, "status": "recorded"},
+            at=datetime.now(UTC).isoformat(),
+        )
+        return {"status": "accepted", "event": event}
     failure = Failure(
         id=f"wh_{int(datetime.now(UTC).timestamp())}",
         merchant_id="m_webhook",
@@ -74,7 +94,7 @@ async def ingest_razorpay_webhook(
 
 @app.get("/failures")
 def list_failures() -> list[dict]:
-    return []
+    return store.list_failures()
 
 
 @app.get("/audit/{failure_id}")

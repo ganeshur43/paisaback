@@ -38,6 +38,7 @@ def run_pipeline(
     compliance_conf = compliance_cfg or load_yaml("config/compliance.yaml")
     llm = llm_client or NullLLMClient()
 
+    store.save_failure(failure.id, failure.state.value, failure.amount_paise, {"source": failure.source.value})
     _evt(store, failure.id, "DETECT", "pipeline", {"source": failure.source.value})
     failure.state = StateMachine.transition(failure.state, FailureState.DIAGNOSED)
 

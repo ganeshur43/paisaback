@@ -145,6 +145,23 @@ class Store:
         with self._conn() as conn:
             conn.execute("UPDATE approvals SET status=? WHERE id=?", (status, approval_id))
 
+    def save_failure(self, failure_id: str, state: str, amount_paise: int, metadata: dict) -> None:
+        with self._conn() as conn:
+            conn.execute(
+                "INSERT OR REPLACE INTO failures (id,state,amount_paise,metadata) VALUES (?,?,?,?)",
+                (failure_id, state, amount_paise, json.dumps(metadata)),
+            )
+
+    def list_failures(self) -> list[dict]:
+        with self._conn() as conn:
+            rows = conn.execute(
+                "SELECT id,state,amount_paise,metadata FROM failures ORDER BY id"
+            ).fetchall()
+        return [
+            {"id": row[0], "state": row[1], "amount_paise": row[2], "metadata": json.loads(row[3])}
+            for row in rows
+        ]
+
     def explain(self, failure_id: str) -> list[dict]:
         return self.get_audit(failure_id)
 
