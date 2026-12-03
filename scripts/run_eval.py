@@ -204,3 +204,7 @@ def main() -> None:
         draw.text((1030, y), f"Rs {value:,.0f}", fill="black")
     image.save(plot_path)
     print(json.dumps({"headline": results["strategies"], "output": str(out_dir / "results.json")}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,482 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "contact_cost_paise": 150,
+  "strategies": {
+    "B0": {
+      "recovered_inr": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "recovery_rate_count": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "recovery_rate_value": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "attempts_per_recovery": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "contacts_per_recovery": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "time_to_recover_hours": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "compliance_violations": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "guardrail_blocks": {
+        "mean": 69.8,
+        "ci95_low": 64.45,
+        "ci95_high": 75.15
+      },
+      "human_escalations": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "money_not_chased_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "false_persistence_cost_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "B1": {
+      "recovered_inr": {
+        "mean": 30552.26,
+        "ci95_low": 29165.93,
+        "ci95_high": 31938.59
+      },
+      "recovery_rate_count": {
+        "mean": 0.53,
+        "ci95_low": 0.52,
+        "ci95_high": 0.54
+      },
+      "recovery_rate_value": {
+        "mean": 0.53,
+        "ci95_low": 0.51,
+        "ci95_high": 0.55
+      },
+      "attempts_per_recovery": {
+        "mean": 3.73,
+        "ci95_low": 3.65,
+        "ci95_high": 3.8
+      },
+      "contacts_per_recovery": {
+        "mean": 3.73,
+        "ci95_low": 3.65,
+        "ci95_high": 3.8
+      },
+      "time_to_recover_hours": {
+        "mean": 34.84,
+        "ci95_low": 34.13,
+        "ci95_high": 35.55
+      },
+      "compliance_violations": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "guardrail_blocks": {
+        "mean": 143.4,
+        "ci95_low": 136.76,
+        "ci95_high": 150.04
+      },
+      "human_escalations": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "money_not_chased_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "false_persistence_cost_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "B2": {
+      "recovered_inr": {
+        "mean": 36592.46,
+        "ci95_low": 34794.65,
+        "ci95_high": 38390.27
+      },
+      "recovery_rate_count": {
+        "mean": 0.64,
+        "ci95_low": 0.62,
+        "ci95_high": 0.66
+      },
+      "recovery_rate_value": {
+        "mean": 0.64,
+        "ci95_low": 0.61,
+        "ci95_high": 0.66
+      },
+      "attempts_per_recovery": {
+        "mean": 3.93,
+        "ci95_low": 3.84,
+        "ci95_high": 4.02
+      },
+      "contacts_per_recovery": {
+        "mean": 3.93,
+        "ci95_low": 3.84,
+        "ci95_high": 4.02
+      },
+      "time_to_recover_hours": {
+        "mean": 36.33,
+        "ci95_low": 36.02,
+        "ci95_high": 36.63
+      },
+      "compliance_violations": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "guardrail_blocks": {
+        "mean": 69.8,
+        "ci95_low": 64.45,
+        "ci95_high": 75.15
+      },
+      "human_escalations": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "money_not_chased_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "false_persistence_cost_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "agent": {
+      "recovered_inr": {
+        "mean": 33119.35,
+        "ci95_low": 31484.05,
+        "ci95_high": 34754.65
+      },
+      "recovery_rate_count": {
+        "mean": 0.58,
+        "ci95_low": 0.56,
+        "ci95_high": 0.6
+      },
+      "recovery_rate_value": {
+        "mean": 0.58,
+        "ci95_low": 0.55,
+        "ci95_high": 0.6
+      },
+      "attempts_per_recovery": {
+        "mean": 3.71,
+        "ci95_low": 3.64,
+        "ci95_high": 3.79
+      },
+      "contacts_per_recovery": {
+        "mean": 3.71,
+        "ci95_low": 3.64,
+        "ci95_high": 3.79
+      },
+      "time_to_recover_hours": {
+        "mean": 19.94,
+        "ci95_low": 19.37,
+        "ci95_high": 20.52
+      },
+      "compliance_violations": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "guardrail_blocks": {
+        "mean": 69.8,
+        "ci95_low": 64.45,
+        "ci95_high": 75.15
+      },
+      "human_escalations": {
+        "mean": 73.6,
+        "ci95_low": 67.7,
+        "ci95_high": 79.5
+      },
+      "money_not_chased_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "false_persistence_cost_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "agent_no_diagnosis": {
+      "recovered_inr": {
+        "mean": 33119.35,
+        "ci95_low": 31484.05,
+        "ci95_high": 34754.65
+      },
+      "recovery_rate_count": {
+        "mean": 0.58,
+        "ci95_low": 0.56,
+        "ci95_high": 0.6
+      },
+      "recovery_rate_value": {
+        "mean": 0.58,
+        "ci95_low": 0.55,
+        "ci95_high": 0.6
+      },
+      "attempts_per_recovery": {
+        "mean": 3.71,
+        "ci95_low": 3.64,
+        "ci95_high": 3.79
+      },
+      "contacts_per_recovery": {
+        "mean": 3.71,
+        "ci95_low": 3.64,
+        "ci95_high": 3.79
+      },
+      "time_to_recover_hours": {
+        "mean": 19.94,
+        "ci95_low": 19.37,
+        "ci95_high": 20.52
+      },
+      "compliance_violations": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "guardrail_blocks": {
+        "mean": 69.8,
+        "ci95_low": 64.45,
+        "ci95_high": 75.15
+      },
+      "human_escalations": {
+        "mean": 73.6,
+        "ci95_low": 67.7,
+        "ci95_high": 79.5
+      },
+      "money_not_chased_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "false_persistence_cost_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "agent_no_payday": {
+      "recovered_inr": {
+        "mean": 33119.35,
+        "ci95_low": 31484.05,
+        "ci95_high": 34754.65
+      },
+      "recovery_rate_count": {
+        "mean": 0.58,
+        "ci95_low": 0.56,
+        "ci95_high": 0.6
+      },
+      "recovery_rate_value": {
+        "mean": 0.58,
+        "ci95_low": 0.55,
+        "ci95_high": 0.6
+      },
+      "attempts_per_recovery": {
+        "mean": 3.71,
+        "ci95_low": 3.64,
+        "ci95_high": 3.79
+      },
+      "contacts_per_recovery": {
+        "mean": 3.71,
+        "ci95_low": 3.64,
+        "ci95_high": 3.79
+      },
+      "time_to_recover_hours": {
+        "mean": 33.8,
+        "ci95_low": 33.23,
+        "ci95_high": 34.37
+      },
+      "compliance_violations": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "guardrail_blocks": {
+        "mean": 69.8,
+        "ci95_low": 64.45,
+        "ci95_high": 75.15
+      },
+      "human_escalations": {
+        "mean": 73.6,
+        "ci95_low": 67.7,
+        "ci95_high": 79.5
+      },
+      "money_not_chased_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "false_persistence_cost_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "agent_no_hinglish": {
+      "recovered_inr": {
+        "mean": 33119.35,
+        "ci95_low": 31484.05,
+        "ci95_high": 34754.65
+      },
+      "recovery_rate_count": {
+        "mean": 0.58,
+        "ci95_low": 0.56,
+        "ci95_high": 0.6
+      },
+      "recovery_rate_value": {
+        "mean": 0.58,
+        "ci95_low": 0.55,
+        "ci95_high": 0.6
+      },
+      "attempts_per_recovery": {
+        "mean": 3.71,
+        "ci95_low": 3.64,
+        "ci95_high": 3.79
+      },
+      "contacts_per_recovery": {
+        "mean": 3.71,
+        "ci95_low": 3.64,
+        "ci95_high": 3.79
+      },
+      "time_to_recover_hours": {
+        "mean": 19.94,
+        "ci95_low": 19.37,
+        "ci95_high": 20.52
+      },
+      "compliance_violations": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "guardrail_blocks": {
+        "mean": 69.8,
+        "ci95_low": 64.45,
+        "ci95_high": 75.15
+      },
+      "human_escalations": {
+        "mean": 73.6,
+        "ci95_low": 67.7,
+        "ci95_high": 79.5
+      },
+      "money_not_chased_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "false_persistence_cost_paise": {
+        "mean": 0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    }
+  },
+  "where_baseline_B1_ge_agent": [
+    {
+      "segment": "insufficient_funds",
+      "count": 79
+    },
+    {
+      "segment": "network_error",
+      "count": 46
+    },
+    {
+      "segment": "upi_timeout_pending",
+      "count": 44
+    },
+    {
+      "segment": "checkout_abandoned",
+      "count": 38
+    },
+    {
+      "segment": "bank_downtime",
+      "count": 36
+    },
+    {
+      "segment": "issuer_declined_temporary",
+      "count": 27
+    },
+    {
+      "segment": "card_expired",
+      "count": 23
+    },
+    {
+      "segment": "3ds_not_completed",
+      "count": 20
+    },
+    {
+      "segment": "customer_cancelled_intent_to_pay",
+      "count": 19
+    },
+    {
+      "segment": "daily_limit_exceeded",
+      "count": 18
+    },
+    {
+      "segment": "disputed",
+      "count": 16
+    },
+    {
+      "segment": "do_not_honor_repeated",
+      "count": 16
+    },
+    {
+      "segment": "invalid_vpa",
+      "count": 15
+    },
+    {
+      "segment": "mandate_revoked",
+      "count": 13
+    },
+    {
+      "segment": "card_stolen_or_lost",
+      "count": 7
+    },
+    {
+      "segment": "account_closed",
+      "count": 3
+    }
+  ]
+}
